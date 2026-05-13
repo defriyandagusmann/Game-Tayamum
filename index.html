@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Belajar Tayamum Interaktif 🌟</title>
+  <meta name="description" content="Game edukasi interaktif tayamum untuk anak SD - Belajar tata cara tayamum dengan cara yang menyenangkan!" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== PROGRESS BAR ===== -->
+  <div id="progress-container" class="progress-container hidden">
+    <div class="progress-label">
+      <span id="progress-text">Langkah 1 dari 7</span>
+      <span id="progress-emoji">🌟</span>
+    </div>
+    <div class="progress-track">
+      <div id="progress-fill" class="progress-fill"></div>
+    </div>
+    <div class="progress-steps">
+      <div class="step-dot active" data-step="1">1</div>
+      <div class="step-dot" data-step="2">2</div>
+      <div class="step-dot" data-step="3">3</div>
+      <div class="step-dot" data-step="4">4</div>
+      <div class="step-dot" data-step="5">5</div>
+      <div class="step-dot" data-step="6">6</div>
+      <div class="step-dot" data-step="7">7</div>
+    </div>
+  </div>
+
+  <!-- ===== AUDIO ELEMENTS ===== -->
+  <div id="audio-container" aria-hidden="true"></div>
+
+  <!-- ===== POPUP EDUKATIF ===== -->
+  <div id="popup-overlay" class="popup-overlay hidden">
+    <div id="popup-box" class="popup-box">
+      <div class="popup-icon" id="popup-icon">💡</div>
+      <h3 id="popup-title">Informasi</h3>
+      <p id="popup-message">Pesan edukatif</p>
+      <button id="popup-btn" class="btn btn-primary" onclick="closePopup()">Mengerti!</button>
+    </div>
+  </div>
+
+  <!-- ===== MAIN GAME CONTAINER ===== -->
+  <div id="game-container">
+
+    <!-- SCENE 1: OPENING -->
+    <div id="scene-1" class="scene active">
+      <div class="scene-bg scene-bg-opening">
+        <div class="clouds">
+          <div class="cloud cloud-1">☁️</div>
+          <div class="cloud cloud-2">☁️</div>
+          <div class="cloud cloud-3">☁️</div>
+        </div>
+        <div class="stars-top">
+          <span class="star-deco">⭐</span>
+          <span class="star-deco">🌟</span>
+          <span class="star-deco">✨</span>
+          <span class="star-deco">⭐</span>
+        </div>
+      </div>
+
+      <div class="scene-content opening-content">
+        <div class="title-card">
+          <div class="title-icon">🕌</div>
+          <h1 class="game-title">Belajar Tayamum<br/><span class="title-highlight">Interaktif</span></h1>
+          <div class="title-badge">📚 Pendidikan Agama Islam SD</div>
+        </div>
+
+        <div class="character-area">
+          <div class="character character-main" id="char-opening">
+            <!-- Character SVG rendered by JS -->
+          </div>
+          <div class="character-shadow"></div>
+        </div>
+
+        <div class="narration-bubble narration-opening">
+          <p>"Yuk belajar tayamum dengan mudah dan menyenangkan! 🎉"</p>
+        </div>
+
+        <div class="button-group">
+          <button id="btn-start" class="btn btn-primary btn-large" onclick="goToScene(2)">
+            ▶ Mulai Belajar
+          </button>
+        </div>
+
+        <div class="decorative-elements">
+          <span class="deco-item deco-1">🌙</span>
+          <span class="deco-item deco-2">⭐</span>
+          <span class="deco-item deco-3">🌿</span>
+          <span class="deco-item deco-4">🌸</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCENE 2: CERITA AWAL -->
+    <div id="scene-2" class="scene">
+      <div class="scene-bg scene-bg-story">
+        <div class="desert-bg">
+          <div class="sun-graphic">☀️</div>
+          <div class="road-graphic"></div>
+        </div>
+      </div>
+
+      <div class="scene-content">
+        <h2 class="scene-title">📖 Cerita Ahmad</h2>
+
+        <div class="story-card">
+          <div class="story-character">
+            <div class="character character-walking" id="char-story"></div>
+          </div>
+          <div class="story-text-bubble">
+            <p class="story-text">Ahmad sedang dalam perjalanan dan ingin shalat, <strong>tetapi tidak menemukan air.</strong></p>
+            <p class="story-question">Apa yang harus Ahmad lakukan? 🤔</p>
+          </div>
+        </div>
+
+        <div class="choices-container">
+          <p class="choices-label">Pilih jawaban yang benar:</p>
+          <div class="choices-grid">
+            <button class="btn choice-btn" id="choice-tayamum" onclick="handleStoryChoice('tayamum')">
+              <span class="choice-icon">🤲</span>
+              <span class="choice-text">Tayamum</span>
+            </button>
+            <button class="btn choice-btn" id="choice-no-prayer" onclick="handleStoryChoice('no-prayer')">
+              <span class="choice-icon">🚫</span>
+              <span class="choice-text">Tidak Shalat</span>
+            </button>
+            <button class="btn choice-btn" id="choice-wait" onclick="handleStoryChoice('wait')">
+              <span class="choice-icon">⏰</span>
+              <span class="choice-text">Menunggu Besok</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCENE 3: MEMILIH TEMPAT TAYAMUM -->
+    <div id="scene-3" class="scene">
+      <div class="scene-bg scene-bg-choose"></div>
+
+      <div class="scene-content">
+        <h2 class="scene-title">🏜️ Pilih Tempat untuk Tayamum</h2>
+
+        <div class="narration-box">
+          <span class="narration-icon">📢</span>
+          <p>Tayamum harus menggunakan <strong>tanah atau debu yang bersih</strong>. Pilihlah benda yang benar!</p>
+        </div>
+
+        <div class="objects-grid" id="objects-grid">
+          <div class="object-item" id="obj-tanah" onclick="handleObjectChoice('tanah')" tabindex="0" role="button" aria-label="Tanah bersih">
+            <div class="object-img">🪨</div>
+            <span class="object-label">Tanah Bersih</span>
+          </div>
+          <div class="object-item" id="obj-lumpur" onclick="handleObjectChoice('lumpur')" tabindex="0" role="button" aria-label="Lumpur">
+            <div class="object-img">🟤</div>
+            <span class="object-label">Lumpur</span>
+          </div>
+          <div class="object-item" id="obj-kaca" onclick="handleObjectChoice('kaca')" tabindex="0" role="button" aria-label="Kaca">
+            <div class="object-img">🪟</div>
+            <span class="object-label">Kaca</span>
+          </div>
+          <div class="object-item" id="obj-air" onclick="handleObjectChoice('air')" tabindex="0" role="button" aria-label="Air">
+            <div class="object-img">💧</div>
+            <span class="object-label">Air</span>
+          </div>
+        </div>
+
+        <div id="scene3-feedback" class="feedback-box hidden"></div>
+        <button id="btn-scene3-next" class="btn btn-primary hidden" onclick="goToScene(4)">Lanjut ➡</button>
+      </div>
+    </div>
+
+    <!-- SCENE 4: NIAT -->
+    <div id="scene-4" class="scene">
+      <div class="scene-bg scene-bg-niat"></div>
+
+      <div class="scene-content">
+        <div class="step-badge">Langkah 1️⃣</div>
+        <h2 class="scene-title">🤲 Niat Tayamum</h2>
+
+        <div class="character-center">
+          <div class="character character-standing" id="char-niat"></div>
+          <div class="character-shadow-sm"></div>
+        </div>
+
+        <div class="narration-box narration-niat">
+          <span class="narration-icon">💭</span>
+          <p>"Sebelum tayamum, kita <strong>berniat dalam hati</strong> untuk bersuci karena Allah Ta'ala."</p>
+        </div>
+
+        <div class="niat-scroll">
+          <p class="arabic-text">نَوَيْتُ التَّيَمُّمَ لِاسْتِبَاحَةِ الصَّلَاةِ فَرْضًا لِلهِ تَعَالَى</p>
+          <p class="latin-text"><em>"Nawaitu tayammuma li istibāḥati al-ṣalāti farḍan lillāhi ta'ālā"</em></p>
+          <p class="translate-text">"Saya niat tayamum untuk membolehkan shalat fardu karena Allah Ta'ala"</p>
+        </div>
+
+        <button id="btn-niat" class="btn btn-primary btn-pulse" onclick="handleNiat()">
+          ✅ Saya Sudah Berniat
+        </button>
+      </div>
+    </div>
+
+    <!-- SCENE 5: TEPUK DEBU (PERTAMA) -->
+    <div id="scene-5" class="scene">
+      <div class="scene-bg scene-bg-tepuk"></div>
+
+      <div class="scene-content">
+        <div class="step-badge">Langkah 2️⃣</div>
+        <h2 class="scene-title">👋 Tepuk Tangan ke Debu</h2>
+
+        <div class="narration-box">
+          <span class="narration-icon">📢</span>
+          <p>Tepukkan kedua <strong>telapak tangan</strong> ke debu atau tanah yang bersih. Klik area debu di bawah!</p>
+        </div>
+
+        <div class="tepuk-area">
+          <div class="character character-tepuk" id="char-tepuk5"></div>
+          <div class="dust-container" id="dust-area-5">
+            <div class="dust-surface" id="dust-surface-5" onclick="handleTepukDebu(5)" tabindex="0" role="button" aria-label="Tepuk debu">
+              <div class="dust-particles" id="dust-particles-5"></div>
+              <div class="hand-icon" id="hand-icon-5">👐</div>
+              <span class="dust-label">Ketuk Debu di Sini!</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="scene5-feedback" class="feedback-box hidden"></div>
+        <button id="btn-scene5-next" class="btn btn-primary hidden" onclick="goToScene(6)">Lanjut ➡</button>
+      </div>
+    </div>
+
+    <!-- SCENE 6: USAP WAJAH -->
+    <div id="scene-6" class="scene">
+      <div class="scene-bg scene-bg-usap"></div>
+
+      <div class="scene-content">
+        <div class="step-badge">Langkah 3️⃣</div>
+        <h2 class="scene-title">😊 Usap Seluruh Wajah</h2>
+
+        <div class="narration-box">
+          <span class="narration-icon">📢</span>
+          <p>Usapkan kedua telapak tangan ke <strong>seluruh wajah</strong> dari atas ke bawah. Geser tangan ke wajah Ahmad!</p>
+        </div>
+
+        <div class="usap-area" id="usap-wajah-area">
+          <div class="character-face-container" id="char-face-container">
+            <div class="character character-usap" id="char-usap6"></div>
+            <div class="face-target" id="face-target" aria-label="Wajah Ahmad - area tujuan usap">
+              <div class="face-glow hidden" id="face-glow"></div>
+            </div>
+          </div>
+          <div class="drag-hand-container">
+            <div class="drag-hand" id="drag-hand-6" draggable="true" tabindex="0" role="button" aria-label="Tangan - geser ke wajah">
+              🤲
+              <span class="drag-label">Geser ke wajah!</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="scene6-feedback" class="feedback-box hidden"></div>
+        <button id="btn-scene6-next" class="btn btn-primary hidden" onclick="goToScene(7)">Lanjut ➡</button>
+      </div>
+    </div>
+
+    <!-- SCENE 7: TEPUK DEBU LAGI -->
+    <div id="scene-7" class="scene">
+      <div class="scene-bg scene-bg-tepuk"></div>
+
+      <div class="scene-content">
+        <div class="step-badge">Langkah 4️⃣</div>
+        <h2 class="scene-title">👋 Tepuk Tangan ke Debu (Lagi)</h2>
+
+        <div class="narration-box">
+          <span class="narration-icon">📢</span>
+          <p>Tepukkan kedua telapak tangan <strong>sekali lagi</strong> ke debu untuk mengusap kedua tangan. Klik area debu!</p>
+        </div>
+
+        <div class="tepuk-area">
+          <div class="character character-tepuk" id="char-tepuk7"></div>
+          <div class="dust-container" id="dust-area-7">
+            <div class="dust-surface" id="dust-surface-7" onclick="handleTepukDebu(7)" tabindex="0" role="button" aria-label="Tepuk debu lagi">
+              <div class="dust-particles" id="dust-particles-7"></div>
+              <div class="hand-icon" id="hand-icon-7">👐</div>
+              <span class="dust-label">Ketuk Debu di Sini!</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="scene7-feedback" class="feedback-box hidden"></div>
+        <button id="btn-scene7-next" class="btn btn-primary hidden" onclick="goToScene(8)">Lanjut ➡</button>
+      </div>
+    </div>
+
+    <!-- SCENE 8: USAP TANGAN -->
+    <div id="scene-8" class="scene">
+      <div class="scene-bg scene-bg-usap"></div>
+
+      <div class="scene-content">
+        <div class="step-badge">Langkah 5️⃣</div>
+        <h2 class="scene-title">🙌 Usap Kedua Tangan</h2>
+
+        <div class="narration-box">
+          <span class="narration-icon">📢</span>
+          <p>Usapkan tangan kanan ke <strong>punggung tangan kiri</strong>, lalu tangan kiri ke <strong>punggung tangan kanan</strong>. Klik kedua tombol!</p>
+        </div>
+
+        <div class="hand-swipe-area">
+          <div class="character character-tangan" id="char-tangan8"></div>
+
+          <div class="swipe-buttons">
+            <div class="swipe-step" id="swipe-step-right">
+              <button class="btn swipe-btn" id="btn-right-hand" onclick="handleSwipeHand('right')" tabindex="0" aria-label="Usap tangan kiri dengan tangan kanan">
+                <span class="hand-emoji">🤚</span>
+                <div class="swipe-arrow">→</div>
+                <span class="hand-emoji">🤚</span>
+                <p class="swipe-label">Kanan ke Kiri</p>
+              </button>
+              <div class="step-tick hidden" id="tick-right">✅</div>
+            </div>
+
+            <div class="swipe-step" id="swipe-step-left">
+              <button class="btn swipe-btn" id="btn-left-hand" onclick="handleSwipeHand('left')" disabled tabindex="0" aria-label="Usap tangan kanan dengan tangan kiri">
+                <span class="hand-emoji" style="transform:scaleX(-1)">🤚</span>
+                <div class="swipe-arrow">←</div>
+                <span class="hand-emoji" style="transform:scaleX(-1)">🤚</span>
+                <p class="swipe-label">Kiri ke Kanan</p>
+              </button>
+              <div class="step-tick hidden" id="tick-left">✅</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="scene8-feedback" class="feedback-box hidden"></div>
+        <button id="btn-scene8-next" class="btn btn-primary hidden" onclick="goToScene(9)">Tayamum Selesai! 🎉</button>
+      </div>
+    </div>
+
+    <!-- SCENE 9: SELESAI / FINISH -->
+    <div id="scene-9" class="scene">
+      <div class="scene-bg scene-bg-finish">
+        <div class="fireworks" id="fireworks-container"></div>
+      </div>
+
+      <div class="scene-content finish-content">
+        <div class="stars-celebration" id="stars-celebration">
+          <span class="star-fall">⭐</span>
+          <span class="star-fall">🌟</span>
+          <span class="star-fall">✨</span>
+          <span class="star-fall">⭐</span>
+          <span class="star-fall">🌟</span>
+        </div>
+
+        <div class="finish-card">
+          <div class="trophy-icon">🏆</div>
+          <h2 class="finish-title">Selamat! Kamu Berhasil! 🎊</h2>
+
+          <div class="character character-happy" id="char-happy9"></div>
+
+          <div class="finish-narration">
+            <p class="finish-text">✨ <strong>Tayamum selesai.</strong> Ahmad sekarang boleh shalat. ✨</p>
+          </div>
+
+          <div class="steps-recap">
+            <h3>📋 Urutan Tayamum yang Benar:</h3>
+            <ol class="recap-list">
+              <li>🤲 Niat dalam hati</li>
+              <li>👋 Tepuk tangan ke debu yang bersih</li>
+              <li>😊 Usap seluruh wajah</li>
+              <li>👋 Tepuk tangan ke debu (lagi)</li>
+              <li>🙌 Usap punggung kedua tangan</li>
+            </ol>
+          </div>
+
+          <div class="moral-box">
+            <span class="moral-icon">💚</span>
+            <p class="moral-text"><em>"Islam mengajarkan kemudahan dalam beribadah. Allah tidak membebani seseorang di luar kemampuannya."</em></p>
+            <p class="moral-source">— QS. Al-Baqarah: 286</p>
+          </div>
+        </div>
+
+        <div class="finish-buttons">
+          <button class="btn btn-secondary" onclick="restartGame()">🔄 Ulangi Game</button>
+          <button class="btn btn-primary" onclick="goToScene(1)">🏠 Kembali ke Awal</button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end #game-container -->
+
+  <script src="script.js"></script>
+</body>
+</html>
